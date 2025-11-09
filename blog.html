@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artículos, noticias y recursos sobre Bujinkan y artes marciales tradicionales">
+    <title>Blog | Bujinkan Centroamérica</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Estilos específicos para el blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--color-accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-image::before {
+            content: '武';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--color-accent);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .blog-title {
+            font-size: 1.4rem;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            flex-wrap: wrap;
+        }
+
+        .blog-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .blog-meta-item svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .blog-excerpt {
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .blog-link {
+            color: var(--color-secondary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .blog-link:hover {
+            color: var(--color-accent);
+            gap: 0.75rem;
+        }
+
+        .blog-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .search-section {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .search-button {
+            padding: 0.75rem 2rem;
+            background: var(--color-accent);
+            color: var(--color-primary);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-button:hover {
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">武神館 Bujinkan CA</a>
+            <ul class="nav-menu">
+                <li class="dropdown">
+                    <a href="index.html#quienes-somos">Bujinkan Dojo ▾</a>
+                    <div class="dropdown-content">
+                        <a href="index.html#quienes-somos">Quiénes Somos</a>
+                        <a href="index.html#ryuha">Ryūha</a>
+                        <a href="index.html#soke">Sōke</a>
+                        <a href="index.html#ninjutsu">Ninjutsu - Budō Taijutsu</a>
+                    </div>
+                </li>
+                <li><a href="directorio.html">Directorio</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Blog y Recursos</h1>
+        <p>Artículos, noticias y conocimiento sobre las artes marciales tradicionales</p>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" class="search-input" id="search-input" placeholder="Buscar artículos...">
+                <button class="search-button" id="search-button">Buscar</button>
+            </div>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blog-grid" id="blog-grid">
+
+            <!-- Article 1 -->
+            <article class="blog-card" data-category="historia" data-title="Los Orígenes del Ninjutsu">
+                <div class="blog-image">
+                    📜
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Historia</span>
+                    <h3 class="blog-title">Los Orígenes del Ninjutsu: De las Sombras a la Luz</h3>
+                    <div class="blog-meta">
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>15 Nov 2025</span>
+                        </div>
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Carlos Méndez</span>
+                        </div>
+                    </div>
+                    <p class="blog-excerpt">
+                        Explora las raíces históricas del arte ninja, desde su origen en el Japón feudal hasta su 
+                        preservación moderna a través del Bujinkan. Descubre cómo los shinobi no-mono desarrollaron 
+                        técnicas sofisticadas de supervivencia y estrategia...
+                    </p>
+                    <a href="#" class="blog-link">
+                        Leer más
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="blog-card" data-category="tecnicas" data-title="Ukemi: El Arte de Caer">
+                <div class="blog-image">
+                    🥋
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Técnicas</span>
+                    <h3 class="blog-title">Ukemi: El Arte de Caer - Fundamento del Taijutsu</h3>
+                    <div class="blog-meta">
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>10 Nov 2025</span>
+                        </div>
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>María Rodríguez</span>
+                        </div>
+                    </div>
+                    <p class="blog-excerpt">
+                        Las caídas (ukemi) son mucho más que una técnica de protección: son la base para entender el 
+                        movimiento natural y el flujo en el Budō Taijutsu. Aprende los principios fundamentales que 
+                        te permitirán entrenar de forma segura y efectiva...
+                    </p>
+                    <a href="#" class="blog-link">
+                        Leer más
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="blog-card" data-category="filosofia" data-title="El Concepto de Shikin Haramitsu Daikomyo">
+                <div class="blog-image">
+                    ☯️
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Filosofía</span>
+                    <h3 class="blog-title">El Concepto de Shikin Haramitsu Daikomyo</h3>
+                    <div class="blog-meta">
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>5 Nov 2025</span>
+                        </div>
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Roberto Castillo</span>
+                        </div>
+                    </div>
+                    <p class="blog-excerpt">
+                        "En cada momento, los ojos abiertos en toda oportunidad, trae gran luz". Explora el significado 
+                        profundo de la frase que encapsula la esencia espiritual del Bujinkan y cómo aplicarla en tu 
+                        práctica diaria y vida cotidiana...
+                    </p>
+                    <a href="#" class="blog-link">
+                        Leer más
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="blog-card" data-category="entrenamiento" data-title="Cómo Entrenar en Casa">
+                <div class="blog-image">
+                    🏠
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Entrenamiento</span>
+                    <h3 class="blog-title">Cómo Entrenar en Casa: Guía Práctica para Practicantes</h3>
+                    <div class="blog-meta">
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>1 Nov 2025</span>
+                        </div>
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Ana López</span>
+                        </div>
+                    </div>
+                    <p class="blog-excerpt">
+                        El entrenamiento en el dojo es fundamental, pero la práctica personal en casa es igualmente 
+                        importante para tu progreso. Descubre ejercicios, drills y métodos de entrenamiento que puedes 
+                        realizar en tu hogar para complementar...
+                    </p>
+                    <a href="#" class="blog-link">
+                        Leer más
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="blog-card" data-category="armas" data-title="Introducción al Bōjutsu">
+                <div class="blog-image">
+                    ⚔️
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Armas</span>
+                    <h3 class="blog-title">Introducción al Bōjutsu: El Arte del Bastón</h3>
+                    <div class="blog-meta">
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>28 Oct 2025</span>
+                        </div>
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Jorge Martínez</span>
+                        </div>
+                    </div>
+                    <p class="blog-excerpt">
+                        El bō (bastón) es una de las armas más versátiles y accesibles en las artes marciales tradicionales. 
+                        Aprende sobre su historia, técnicas básicas, y cómo este arma aparentemente simple puede convertirse 
+                        en una extensión de tu cuerpo...
+                    </p>
+                    <a href="#" class="blog-link">
+                        Leer más
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="blog-card" data-category="noticias" data-title="Resultados del Seminario Regional">
+                <div class="blog-image">
+                    📰
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Noticias</span>
+                    <h3 class="blog-title">Resultados del Seminario Regional 2025</h3>
+                    <div class="blog-meta">
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>22 Oct 2025</span>
+                        </div>
+                        <div class="blog-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Patricia Hernández</span>
+                        </div>
+                    </div>
+                    <p class="blog-excerpt">
+                        El pasado fin de semana se llevó a cabo el Seminario Regional de Budō Taijutsu en San José, 
+                        Costa Rica, reuniendo a más de 80 practicantes de toda Centroamérica. Conoce los momentos destacados, 
+                        técnicas exploradas y próximos eventos...
+                    </p>
+                    <a href="#" class="blog-link">
+                        Leer más
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Bujinkan Centroamérica</h3>
+                <p>Preservando las artes marciales tradicionales japonesas en la región centroamericana</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="index.html#quienes-somos">Quiénes Somos</a>
+                <a href="directorio.html">Directorio</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <a href="#">Calendario de Entrenamientos</a>
+                <a href="#">Material de Estudio</a>
+                <a href="#">Graduaciones</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bujinkan Centroamérica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="blog.js"></script>
+</body>
+</html>

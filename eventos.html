@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eventos, seminarios y entrenamientos de Bujinkan en Centroamérica">
+    <title>Eventos | Bujinkan Centroamérica</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Estilos específicos para eventos */
+        .events-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .event-date {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: var(--color-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .event-day {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-month {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        .event-year {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
+        .event-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-title {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .event-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        .event-meta-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-accent);
+        }
+
+        .event-description {
+            color: var(--color-text);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .event-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--color-bg);
+            color: var(--color-secondary);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .event-tag.featured {
+            background: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-white);
+            border: 2px solid var(--color-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .filter-tab:hover {
+            border-color: var(--color-accent);
+            color: var(--color-secondary);
+        }
+
+        .filter-tab.active {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .event-card {
+                grid-template-columns: 1fr;
+            }
+
+            .event-date {
+                padding: 1.5rem;
+            }
+
+            .event-day {
+                font-size: 2.5rem;
+            }
+
+            .event-meta {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">武神館 Bujinkan CA</a>
+            <ul class="nav-menu">
+                <li class="dropdown">
+                    <a href="index.html#quienes-somos">Bujinkan Dojo ▾</a>
+                    <div class="dropdown-content">
+                        <a href="index.html#quienes-somos">Quiénes Somos</a>
+                        <a href="index.html#ryuha">Ryūha</a>
+                        <a href="index.html#soke">Sōke</a>
+                        <a href="index.html#ninjutsu">Ninjutsu - Budō Taijutsu</a>
+                    </div>
+                </li>
+                <li><a href="directorio.html">Directorio</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Eventos y Seminarios</h1>
+        <p>Mantente informado sobre los próximos entrenamientos y seminarios</p>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Todos</button>
+            <button class="filter-tab" data-filter="seminar">Seminarios</button>
+            <button class="filter-tab" data-filter="workshop">Talleres</button>
+            <button class="filter-tab" data-filter="training">Entrenamientos</button>
+            <button class="filter-tab" data-filter="exam">Exámenes</button>
+        </div>
+
+        <!-- Events Container -->
+        <div class="events-container" id="events-container">
+
+            <!-- Event 1 - Featured -->
+            <div class="event-card" data-category="seminar">
+                <div class="event-date">
+                    <div class="event-day">15</div>
+                    <div class="event-month">Diciembre</div>
+                    <div class="event-year">2025</div>
+                </div>
+                <div class="event-content">
+                    <div>
+                        <span class="event-tag featured">Destacado</span>
+                        <span class="event-tag">Seminario</span>
+                    </div>
+                    <h3 class="event-title">Seminario Internacional de Budō Taijutsu</h3>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>San José, Costa Rica</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Shihan Carlos Méndez</span>
+                        </div>
+                    </div>
+                    <p class="event-description">
+                        Seminario intensivo de fin de año con enfoque en las técnicas fundamentales de las nueve escuelas (Ryūha). 
+                        Se explorarán los principios de movimiento natural, distancia (ma-ai), timing y aplicación de técnicas 
+                        con armas tradicionales. Abierto a practicantes de todos los niveles.
+                    </p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Más Información</a>
+                        <a href="#" class="btn btn-secondary">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="event-card" data-category="workshop">
+                <div class="event-date">
+                    <div class="event-day">20</div>
+                    <div class="event-month">Diciembre</div>
+                    <div class="event-year">2025</div>
+                </div>
+                <div class="event-content">
+                    <div>
+                        <span class="event-tag">Taller</span>
+                    </div>
+                    <h3 class="event-title">Taller de Kenjutsu - Arte de la Espada</h3>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Ciudad de Guatemala, Guatemala</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>10:00 AM - 2:00 PM</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Dai Shihan María Rodríguez</span>
+                        </div>
+                    </div>
+                    <p class="event-description">
+                        Taller especializado en técnicas de espada tradicional japonesa (katana y bokken). 
+                        Se cubrirán los cortes básicos (kihon), posturas (kamae), y kata tradicionales de las escuelas Kukishinden-ryū 
+                        y Togakure-ryū. Se requiere experiencia mínima de 6 meses en Bujinkan.
+                    </p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Más Información</a>
+                        <a href="#" class="btn btn-secondary">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="event-card" data-category="training">
+                <div class="event-date">
+                    <div class="event-day">08</div>
+                    <div class="event-month">Enero</div>
+                    <div class="event-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <div>
+                        <span class="event-tag">Entrenamiento</span>
+                    </div>
+                    <h3 class="event-title">Entrenamiento Regional - Taijutsu Fundamentales</h3>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>San Salvador, El Salvador</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>3:00 PM - 6:00 PM</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Shidōshi Ana López</span>
+                        </div>
+                    </div>
+                    <p class="event-description">
+                        Sesión de entrenamiento enfocada en el fortalecimiento de las bases del Taijutsu: ukemi (caídas), 
+                        kamae (posturas), y movimientos fundamentales de Gyokko-ryū y Kotō-ryū. Ideal para principiantes 
+                        y practicantes que deseen reforzar sus fundamentos. Abierto a todos los niveles.
+                    </p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Más Información</a>
+                        <a href="#" class="btn btn-secondary">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="event-card" data-category="exam">
+                <div class="event-date">
+                    <div class="event-day">25</div>
+                    <div class="event-month">Enero</div>
+                    <div class="event-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <div>
+                        <span class="event-tag">Examen</span>
+                    </div>
+                    <h3 class="event-title">Exámenes de Graduación Kyu - Primer Cuatrimestre</h3>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Ciudad de Panamá, Panamá</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>11:00 AM - 4:00 PM</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Shidōshi Roberto Castillo</span>
+                        </div>
+                    </div>
+                    <p class="event-description">
+                        Exámenes oficiales de graduación para niveles Kyu (9º Kyu hasta 1º Kyu). Los estudiantes serán 
+                        evaluados en técnicas fundamentales, kata, ukemi, y conocimiento teórico según su nivel. 
+                        Solo por invitación del instructor. Se requiere mínimo 6 meses de práctica continua para participar.
+                    </p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Más Información</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="event-card" data-category="seminar">
+                <div class="event-date">
+                    <div class="event-day">14</div>
+                    <div class="event-month">Febrero</div>
+                    <div class="event-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <div>
+                        <span class="event-tag">Seminario</span>
+                    </div>
+                    <h3 class="event-title">Seminario de Jūtaijutsu - Técnicas de Agarre</h3>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Tegucigalpa, Honduras</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>9:00 AM - 5:00 PM</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Shidōshi Jorge Martínez</span>
+                        </div>
+                    </div>
+                    <p class="event-description">
+                        Seminario especializado en técnicas de control, luxaciones y proyecciones de Takagi Yōshin-ryū Jūtaijutsu. 
+                        Se explorarán los principios de balance, estructura corporal y aplicación efectiva de técnicas de agarre 
+                        en situaciones de combate cercano. Nivel intermedio y avanzado.
+                    </p>
+                    <div class="event-actions">
+                        <a href="#" class="btn btn-primary">Más Información</a>
+                        <a href="#" class="btn btn-secondary">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Bujinkan Centroamérica</h3>
+                <p>Preservando las artes marciales tradicionales japonesas en la región centroamericana</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="index.html#quienes-somos">Quiénes Somos</a>
+                <a href="directorio.html">Directorio</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <a href="#">Calendario de Entrenamientos</a>
+                <a href="#">Material de Estudio</a>
+                <a href="#">Graduaciones</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bujinkan Centroamérica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="eventos.js"></script>
+</body>
+</html>
